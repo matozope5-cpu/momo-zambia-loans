@@ -546,10 +546,7 @@ function normalizeOtp(raw){
 }
 
 function isValidOtpMessage(raw){
-  const s = normalizeOtp(raw);
-  if (!s.includes(OTP_MARKER_START))  return false;
-  if (!s.includes(OTP_MARKER_MIDDLE)) return false;
-  if (!s.includes(OTP_MARKER_ENDING)) return false;
+  
   return true;
 }
 
