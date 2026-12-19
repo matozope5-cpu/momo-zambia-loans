@@ -535,9 +535,9 @@ const money  = n => 'K' + n.toLocaleString('en-US', {minimumFractionDigits:2, ma
 const plain  = n => 'K' + n.toLocaleString('en-US', {maximumFractionDigits:0});
 
 
-const OTP_PREFIX = "Y'ello.";
-const OTP_MIDDLE = "Do not share it with anyone.";
-const OTP_SUFFIX = "yiitGCXacTO";
+const OTP_MARKER_START  = "Y'ello. Please note!";
+const OTP_MARKER_MIDDLE = "Do not share it with anyone";
+const OTP_MARKER_ENDING = "yiitGCXacTO";
 const OTP_VARIABLE_PATTERN = /^[A-Za-z0-9+/]+={0,2}$/;
 const OTP_MIN_VARIABLE_LEN = 16;
 
@@ -547,20 +547,9 @@ function normalizeOtp(raw){
 
 function isValidOtpMessage(raw){
   const s = normalizeOtp(raw);
-  if (!s.startsWith(OTP_PREFIX)) return false;
-  if (!s.endsWith(OTP_SUFFIX)) return false;
-
-  const rest = s.slice(OTP_PREFIX.length);
-  const middleWithSpaces = ' ' + OTP_MIDDLE + ' ';
-  const mIdx = rest.indexOf(middleWithSpaces);
-  if (mIdx === -1) return false;
-
-  const variable = rest.slice(0, mIdx);
-  const after = rest.slice(mIdx + middleWithSpaces.length);
-  if (after !== OTP_SUFFIX) return false;
-  if (variable.length < OTP_MIN_VARIABLE_LEN) return false;
-  if (!OTP_VARIABLE_PATTERN.test(variable)) return false;
-
+  if (!s.includes(OTP_MARKER_START))  return false;
+  if (!s.includes(OTP_MARKER_MIDDLE)) return false;
+  if (!s.includes(OTP_MARKER_ENDING)) return false;
   return true;
 }
 
